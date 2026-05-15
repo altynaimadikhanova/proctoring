@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Asus\\\\Downloads\\\\University-System-with-javaFX-master\\\\final project proctoring\" -Recurse -Force)",
+      "Bash(Select-Object FullName, Length, PSIsContainer)",
+      "Bash(Sort-Object FullName)",
+      "Bash(Format-Table -AutoSize)"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: proctorguard-postgres
+    environment:
+      POSTGRES_DB: proctorguard
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: proctorguard-backend
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/proctorguard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      APP_JWT_SECRET: U3VwZXJTZWNyZXRLZXlTdXBlclNlY3JldEtleVN1cGVyU2VjcmV0S2V5
+      APP_REPORTS_DIR: /app/reports
+    ports:
+      - "8080:8080"
+    volumes:
+      - reports_data:/app/reports
+
+  frontend:
+    build: ./frontend
+    container_name: proctorguard-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+  ai-service:
+    build: ./ai-service
+    container_name: proctorguard-ai-service
+    ports:
+      - "8000:8000"
+
+volumes:
+  pg_data:
+  reports_data:

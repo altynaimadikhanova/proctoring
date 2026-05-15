@@ -1,0 +1,18 @@
+# Backend
+backend/target/
+backend/reports/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# AI service
+ai-service/.venv/
+ai-service/__pycache__/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
